@@ -32,10 +32,9 @@
           <progress id="mechanism-progress" max="2" value="0" aria-label="Mechanism progress"></progress>
         </div>
         <div class="hud-stat sync-stat">
-          <div class="progress-heading">
-            <span class="hud-label">Synchronization</span>
-            <strong id="sync-status">LOCKED</strong>
-          </div>
+          <span class="hud-label">Synchronization</span>
+          <strong id="sync-status">LOCKED</strong>
+          <small id="sync-feedback">Engage the gear to begin</small>
           <progress id="sync-progress" max="0.25" value="0" aria-label="Synchronization hold progress"></progress>
         </div>
         <div class="hud-stat timing-stat">
@@ -55,6 +54,15 @@
         </div>
       </section>
       <p class="game-status" id="game-status" aria-live="polite">Level 1: align the two pendulums, then press Enter when HIT NOW appears.</p>
+      <details class="how-to-play" open>
+        <summary>How to play</summary>
+        <ol>
+          <li>Tune the pendulums to their targets. Press 1–3 to select one, use ←/→ to adjust its phase, and ↑/↓ to change its speed.</li>
+          <li>Watch the Synchronization box. Align the targets and hold the alignment; when it says <strong>HIT NOW</strong>, press Enter.</li>
+          <li>Follow the objective shown in the game. Use G for the gear, E for the relay, L for a lever or gate, and F for the final core. You can also click mechanisms.</li>
+        </ol>
+        <p class="play-tip">Avoid hazards and finish before time runs out. Space pauses; R restarts the current level.</p>
+      </details>
       <section class="final-results" id="final-results" aria-labelledby="final-results-title" hidden>
         <h2 id="final-results-title">Campaign results</h2>
         <dl>

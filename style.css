@@ -84,6 +84,39 @@ h1 {
   box-shadow: 0 0 12px rgba(228, 189, 99, 0.3);
 }
 
+.sync-stat > #sync-status {
+  display: block;
+  margin: 3px 0 2px;
+  color: #f0d496;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.sync-stat > #sync-status.is-window-open {
+  color: #ffd86a;
+  text-shadow: 0 0 8px rgba(255, 216, 106, 0.7);
+}
+
+.sync-stat > #sync-status.is-matched {
+  color: #9bc5a2;
+  text-shadow: 0 0 7px rgba(155, 197, 162, 0.45);
+}
+
+.sync-stat > #sync-status.is-missed {
+  color: #ff9a76;
+}
+
+.sync-stat > #sync-feedback {
+  display: block;
+  min-height: 2em;
+  color: #d5e0dc;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
 progress {
   display: block;
   width: 100%;
@@ -181,6 +214,45 @@ progress::-moz-progress-bar {
   margin: 0 0 10px;
   color: #b7c8ce;
   font-size: 0.85rem;
+}
+
+.how-to-play {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #536674;
+  border-radius: 6px;
+  background: #1b2831;
+  color: #d5e0dc;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.how-to-play summary {
+  color: #f0d496;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.how-to-play summary:focus-visible {
+  outline: 2px solid #f0d496;
+  outline-offset: 3px;
+}
+
+.how-to-play ol {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  padding-left: 1.35rem;
+}
+
+.how-to-play li strong {
+  color: #ffd86a;
+}
+
+.play-tip {
+  margin: 0;
+  color: #aebdc0;
 }
 
 .final-results {

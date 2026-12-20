@@ -65,6 +65,7 @@
     progressText: document.getElementById("mechanism-progress-text"),
     syncProgress: document.getElementById("sync-progress"),
     syncStatus: document.getElementById("sync-status"),
+    syncFeedback: document.getElementById("sync-feedback"),
     timingAccuracy: document.getElementById("timing-accuracy"),
     timingRecord: document.getElementById("timing-record"),
     syncStat: document.querySelector(".sync-stat"),
@@ -1038,6 +1039,9 @@
 
   function updateSynchronizationHud() {
     hud.syncStat.classList.toggle("is-window-open", game.syncWindowOpen);
+    hud.syncStatus.classList.toggle("is-window-open", game.syncWindowOpen);
+    hud.syncStatus.classList.toggle("is-matched", game.syncMatched && !game.isGameOver);
+    hud.syncStatus.classList.toggle("is-missed", game.isGameOver);
     hud.syncProgress.setAttribute(
       "aria-label",
       game.level >= 4
@@ -1081,10 +1085,10 @@
         : game.syncHoldSeconds;
     }
 
-    if (game.syncMatched) {
-      hud.syncStatus.textContent = "MATCHED";
-    } else if (game.isGameOver) {
+    if (game.isGameOver) {
       hud.syncStatus.textContent = "MISSED";
+    } else if (game.syncMatched) {
+      hud.syncStatus.textContent = "MATCHED";
     } else if (!game.gearAwake) {
       hud.syncStatus.textContent = "LOCKED";
     } else if (game.syncWindowOpen) {
@@ -1113,6 +1117,43 @@
         : "SEEKING";
     } else {
       hud.syncStatus.textContent = "SEEKING";
+    }
+
+    if (game.isGameOver) {
+      hud.syncFeedback.textContent = "Time expired · retry this level";
+    } else if (game.syncMatched) {
+      hud.syncFeedback.textContent = game.level === 5
+        ? "Stages clear · activate the final core"
+        : game.level >= 3
+          ? "Synchronized · engage the relay"
+          : game.level === 2
+            ? "Synchronized · open the advanced gate"
+            : "Synchronized · extend the bridge";
+    } else if (game.syncWindowOpen) {
+      hud.syncFeedback.textContent = "Timing window open · press Enter now";
+    } else if (game.syncRequiresRearm) {
+      hud.syncFeedback.textContent = "Break alignment to try again";
+    } else if (game.syncHoldSeconds > 0) {
+      hud.syncFeedback.textContent = "Hold alignment to charge synchronization";
+    } else if (!game.gearAwake) {
+      hud.syncFeedback.textContent = "Engage the gear to begin";
+    } else if (game.level >= 4) {
+      hud.syncFeedback.textContent = `Align ${getCurrentStageLabel()} simultaneously`;
+    } else if (game.level === 3 && !areAllPendulumsTuned()) {
+      hud.syncFeedback.textContent = `Tune pendulums · ${getTunedPendulumCount()}/${getActivePendulums().length}`;
+    } else if (game.level === 3) {
+      hud.syncFeedback.textContent = "Align all three runes simultaneously";
+    } else if (game.level === 2) {
+      hud.syncFeedback.textContent = "Align both rune targets simultaneously";
+    } else if (game.averageSyncInterval !== null && game.lastSyncWindowAt !== null) {
+      const timeToNext = game.averageSyncInterval - (
+        game.elapsedSeconds - game.lastSyncWindowAt
+      );
+      hud.syncFeedback.textContent = timeToNext > 0
+        ? `Next timing window in ~${timeToNext.toFixed(1)}s`
+        : "Stay aligned for the next timing window";
+    } else {
+      hud.syncFeedback.textContent = "Align both pendulums and wait for HIT NOW";
     }
   }
 
